@@ -1,4 +1,4 @@
-name: douban book sync (read-only preview)
+name: douban book sync (public read-only preview)
 
 on:
   workflow_dispatch:
@@ -22,13 +22,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test read-only adapter with fixtures
-        run: python -m unittest discover -s tests -p test_preview.py -v
+        run: python -m unittest discover -s tests -p 'test*preview.py' -v
       - name: Preview collection without writing
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           BOOK_NOTION_TOKEN: ${{ secrets.BOOK_NOTION_TOKEN }}
           NOTION_BOOK_URL: ${{ secrets.NOTION_BOOK_URL }}
           DOUBAN_NAME: ${{ secrets.DOUBAN_NAME }}
-          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
-          DOUBAN_API_KEY: ${{ secrets.DOUBAN_API_KEY }}
-        run: python -m douban2notion.preview book
+
+        run: python -m douban2notion.public_preview book
