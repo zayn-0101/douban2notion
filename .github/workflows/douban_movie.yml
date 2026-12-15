@@ -1,4 +1,4 @@
-name: douban movie sync (read-only preview)
+name: douban movie sync (public read-only preview)
 
 on:
   workflow_dispatch:
@@ -22,13 +22,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test read-only adapter with fixtures
-        run: python -m unittest discover -s tests -p test_preview.py -v
+        run: python -m unittest discover -s tests -p 'test*preview.py' -v
       - name: Preview collection without writing
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           MOVIE_NOTION_TOKEN: ${{ secrets.MOVIE_NOTION_TOKEN }}
           NOTION_MOVIE_URL: ${{ secrets.NOTION_MOVIE_URL }}
           DOUBAN_NAME: ${{ secrets.DOUBAN_NAME }}
-          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
-          DOUBAN_API_KEY: ${{ secrets.DOUBAN_API_KEY }}
-        run: python -m douban2notion.preview movie
+
+        run: python -m douban2notion.public_preview movie
